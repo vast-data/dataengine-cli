@@ -14,7 +14,7 @@ List VAST DataEngine traces by filter
 ## Usage
 
 ```
-vastde traces list <pipeline name>|<pipeline GUID> [options]
+vastde traces list [<pipeline name>|<pipeline GUID>] [options]
 ```
 
 ## Examples
@@ -22,6 +22,12 @@ vastde traces list <pipeline name>|<pipeline GUID> [options]
 ```bash
   # List traces for a pipeline
   vastde traces list data-processing-pipeline
+
+  # List traces for a stack
+  vastde traces list --stack my-stack
+
+  # List traces for a stack VRN
+  vastde traces list --stack-vrn vast:dataengine:stacks:my-stack
 
   # List traces within a time range
   vastde traces list my-pipeline \
@@ -59,6 +65,8 @@ vastde traces list <pipeline name>|<pipeline GUID> [options]
 | `-l`, `--limit` | int32 | Maximum number of traces to return | `20` |
 | `--order-by` | string | Sort order for traces (asc, desc) |  |
 | `-s`, `--since` | string | Filter traces since this duration ago (e.g. '10m', '2h', '2025-04-21T10:00:00Z') | `1m` |
+| `--stack` | string | Filter traces by stack name or GUID |  |
+| `--stack-vrn` | string | Filter traces by stack VRN |  |
 | `--status` | string | Filter traces by status (e.g. 'UNSET', 'OK', 'ERROR') |  |
 
 ### Global options

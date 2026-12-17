@@ -19,6 +19,7 @@ multiple trigger types including:
 - HTTP triggers: Invoke functions via HTTP requests
 - Schedule triggers: Invoke functions on a time-based schedule (cron)
 - Topic triggers: Invoke functions when messages arrive on Kafka topics
+- User-defined triggers: Invoke functions explicitly (for example from a pipeline) rather than by object or schedule events
 
 Each trigger is associated with a specific function and defines the event pattern that activates
 the function. Triggers can include filters to control which events actually invoke the function,
@@ -32,6 +33,7 @@ user actions, or scheduled operations.
 - [create](vastde_triggers_create.md) - Create a VAST DataEngine trigger
 - [delete](vastde_triggers_delete.md) - Delete a VAST DataEngine trigger
 - [get](vastde_triggers_get.md) - Get a VAST DataEngine trigger details
+- [invoke](vastde_triggers_invoke.md) - Invoke a Ready UserDefined trigger
 - [list](vastde_triggers_list.md) - List VAST DataEngine triggers
 - [update](vastde_triggers_update.md) - Update a VAST DataEngine trigger
 

@@ -19,6 +19,7 @@ empty strings. You can clear the following settings:
 - --password: Clear password
 - --vms-url: Clear VMS server URL
 - --builder-image-url: Clear builder image URL
+- --profile: Named profile to update (default: default)
 
 Use this command when you want to remove sensitive credentials, switch contexts, or
 reset configuration values to defaults. Unlike 'config set', which updates values,
@@ -74,6 +75,7 @@ vastde config unset [options]
 |------|------|-------------|----------|
 | `--builder-image-url` | bool | Unset builder image URL |  |
 | `--password` | bool | Unset password |  |
+| `--profile` | string | Profile to update | `default` |
 | `--tenant` | bool | Unset tenant name |  |
 | `--username` | bool | Unset username |  |
 | `--vms-url` | bool | Unset VMS URL |  |

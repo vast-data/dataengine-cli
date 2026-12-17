@@ -35,7 +35,7 @@ Use this command to:
 ## Usage
 
 ```
-vastde config view
+vastde config view [options]
 ```
 
 ## Examples
@@ -50,11 +50,20 @@ vastde config view
   # View configuration as YAML
   vastde config view --output yaml
 
+  # View a specific profile
+  vastde config view --profile staging
+
   # View configuration for scripting/automation
   vastde config view --output json | jq '.tenant'
 ```
 
 ## Options
+
+### Command-specific options
+
+| Flag | Type | Description | Default |
+|------|------|-------------|----------|
+| `--profile` | string | Profile to view (default: active profile) |  |
 
 ### Global options
 

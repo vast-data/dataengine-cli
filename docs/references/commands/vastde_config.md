@@ -27,9 +27,11 @@ and set your authentication credentials and server URLs.
 
 ## Subcommands
 
+- [delete](vastde_config_delete.md) - Delete a configuration profile
 - [init](vastde_config_init.md) - Initialize vastde config file
 - [set](vastde_config_set.md) - Set configuration values
 - [unset](vastde_config_unset.md) - Unset configuration values
+- [use](vastde_config_use.md) - Set the active configuration profile
 - [view](vastde_config_view.md) - View configuration values
 
 ## Options

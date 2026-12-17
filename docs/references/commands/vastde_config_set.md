@@ -18,7 +18,8 @@ update the following settings:
 - --username: VAST username for authentication
 - --password: Access secret/password for authentication
 - --vms-url: VAST VMS server URL (e.g., https://my-vms.example.com)
-- --builder-image-url: VAST DataEngine builder image URL for function builds
+- --builder-image-url: VAST DataEngine builder image URL for function, service, and agent builds
+- --profile: Named profile to update (omit or leave empty to update the active profile)
 
 Only the values you explicitly specify via flags will be updated; other configuration
 values remain unchanged. This allows you to selectively update specific settings without
@@ -48,7 +49,7 @@ vastde config set [options]
   # Update VMS URL
   vastde config set --vms-url https://new-vms.example.com
 
-  # Update builder image URL for function builds
+  # Update builder image URL for function, service, and agent builds
   vastde config set \
     --builder-image-url vastdataorg/vast-builder:v1.0.latest
 
@@ -72,6 +73,7 @@ vastde config set [options]
 |------|------|-------------|----------|
 | `--builder-image-url` | string | Set VAST DataEngine builder image URL |  |
 | `--password` | string | Set vast password |  |
+| `--profile` | string | Profile to update (omit or empty uses the active profile) |  |
 | `--tenant` | string | Set vast tenant name |  |
 | `--username` | string | Set vast username |  |
 | `--vms-url` | string | Set vast VMS URL |  |

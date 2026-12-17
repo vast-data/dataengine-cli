@@ -11,8 +11,8 @@ Link a Kubernetes compute cluster
 
 Link an external Kubernetes cluster to VAST DataEngine for running workloads.
 
-This command registers a Kubernetes cluster with DataEngine, enabling it to execute functions
-and pipelines. Linking requires:
+This command registers a Kubernetes cluster with DataEngine, enabling it to execute functions,
+services, agents, and pipelines. Linking requires:
 
 1. Kubernetes API server URL (--kube-api-url)
 2. mTLS authentication credentials for cluster access:
@@ -24,8 +24,9 @@ and pipelines. Linking requires:
 The command supports interactive mode (--interactive) which prompts for certificate file paths
 if not provided via flags. Certificate files must be in PEM format.
 
-After linking, the cluster becomes available for function execution. DataEngine will use the
-specified namespaces to deploy function pods and manage workload lifecycle.
+After linking, the cluster becomes available for function, service, agent, and pipeline
+execution. DataEngine will use the specified namespaces to deploy pods and manage
+workload lifecycle.
 
 Prerequisites:
 - Kubernetes cluster must be accessible from DataEngine

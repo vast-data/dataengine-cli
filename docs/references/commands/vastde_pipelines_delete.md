@@ -11,6 +11,8 @@ Delete a VAST DataEngine pipline
 
 Delete a VAST DataEngine pipline
 
+DESTRUCTIVE: this command deletes, unlinks, or revokes resources.
+
 ## Usage
 
 ```

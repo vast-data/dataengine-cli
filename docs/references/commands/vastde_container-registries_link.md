@@ -9,10 +9,10 @@ Link a container registry
 
 ## Synopsis
 
-Link an external container registry to VAST DataEngine for storing function images.
+Link an external container registry to VAST DataEngine for storing function, service, and agent images.
 
 This command registers a container registry with DataEngine, enabling it to store and serve
-function container images. Linking requires:
+function, service, and agent container images. Linking requires:
 
 1. Registry URL (--url): The container registry endpoint
 2. Primary compute cluster (--primary-cluster): The main cluster that will pull images
@@ -27,7 +27,7 @@ Optional settings:
 - Custom tags and description
 
 The registry must be accessible from the specified compute clusters. DataEngine will use
-the provided authentication to pull function images during deployment.
+the provided authentication to pull function, service, and agent images during deployment.
 
 Supported registry types include Docker Hub, Amazon ECR, Google GCR, Azure ACR, and
 private Docker registries. Ensure the registry URL is correct and authentication
@@ -52,7 +52,7 @@ vastde container-registries link [options]
 |------|------|-------------|----------|
 | `--additional-clusters` | stringSlice | Additional Kubernetes cluster names or VRNs |  |
 | `--additional-namespaces` | stringSlice | Additional Kubernetes namespaces |  |
-| `--auth-type` | string | The type of authentication that DataEngine should use to pull function images during deployment. Supported values: `none`= no authentication required, `secret`=authenticate with a specified Kubernetes secret, `password`=authenticate with a secret generated from specified credentials. See also `--email`, `--password`, `--username`, `--secret`. | `none` |
+| `--auth-type` | string | The type of authentication that DataEngine should use to pull function, service, and agent images during deployment. Supported values: `none`= no authentication required, `secret`=authenticate with a specified Kubernetes secret, `password`=authenticate with a secret generated from specified credentials. See also `--email`, `--password`, `--username`, `--secret`. | `none` |
 | `--description` | string | A description for the container registry resource |  |
 | `--email` | string | User email for authentication. Applicable and optional if `--auth-type`=`password` |  |
 | `-n`, `--name` | string | A name for the container registry resource |  |

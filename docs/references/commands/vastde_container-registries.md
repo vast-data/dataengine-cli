@@ -9,15 +9,18 @@ Manage VAST DataEngine container registries
 
 ## Synopsis
 
-Manage container registries for storing and accessing DataEngine function images.
+Manage container registries for storing and accessing DataEngine function,
+service, and agent images.
 
-Container registries store the Docker images that contain your function code and dependencies.
+Container registries store the Docker images that contain your function,
+service, and agent code and dependencies.
 DataEngine supports linking external container registries (like Docker Hub, Amazon ECR, Google GCR)
 or using VAST-managed registries.
 
-When creating functions, you must specify which container registry contains the function image.
+When creating functions, services, or agents, you must specify which container
+registry contains the image.
 The registry must be linked to DataEngine with appropriate authentication credentials before
-functions can pull images from it.
+images can be pulled from it.
 
 Key operations include linking new registries, updating registry credentials, viewing registry
 details, and managing the registry lifecycle. Registries require authentication configuration

@@ -1,21 +1,22 @@
 # VAST DataEngine CLI
 
-Version: v5.5.0-sp2
+Version: v5.6.0-beta10
 
 > Command-line interface for managing and building applications on the VAST DataEngine platform.
 
 ## Welcome
 
-Welcome to the VAST DataEngine CLI! This is your doorway to building and managing VAST DataEngine functions, pipelines, triggers, and compute resources.
+Welcome to the VAST DataEngine CLI! This is your doorway to building and managing VAST DataEngine functions, services, agents, pipelines, stacks, and platform resources.
 
 ## Features
 
-- **Comprehensive Resource Management**: Manage functions, pipelines, triggers, compute clusters, container registries, buckets, and topics
+- **Comprehensive Resource Management**: Manage functions, services, agents, pipelines, stacks, triggers, topics, buckets, compute clusters, container registries, gateways, JWT providers, and builders
 - **Multiple Output Formats**: Support for human-readable, JSON, and YAML output formats
 - **Configuration Management**: Built-in config commands for managing CLI settings and credentials
 - **Dry-Run Mode**: Test operations safely without making actual changes
 - **Verbose Logging**: Detailed logging with configurable verbosity levels (0-9)
-- **Integrated Monitoring**: Built-in access to logs and traces for debugging
+- **Integrated Monitoring**: Built-in access to logs, traces, and metrics for debugging
+- **Cluster lifecycle**: `setup-dataengine`, `install` / `upgrade` / `uninstall` / `status`
 - **Auto-generated Documentation**: Self-documenting with `vastde doc` command
 
 ## Installation
@@ -25,7 +26,7 @@ Download the `vastde` binary for your platform from the [releases page][releases
 ### macOS (Apple Silicon)
 
 ```bash
-curl -fsSL -o vastde https://github.com/vast-data/dataengine-cli/releases/download/v5.5.0-sp2/vastde_darwin_arm64
+curl -fsSL -o vastde https://github.com/vast-data/dataengine-cli/releases/download/v5.6.0-beta10/vastde_darwin_arm64
 chmod +x vastde
 sudo mv vastde /usr/local/bin
 ```
@@ -33,7 +34,7 @@ sudo mv vastde /usr/local/bin
 ### macOS (Intel)
 
 ```bash
-curl -fsSL -o vastde https://github.com/vast-data/dataengine-cli/releases/download/v5.5.0-sp2/vastde_darwin_amd64
+curl -fsSL -o vastde https://github.com/vast-data/dataengine-cli/releases/download/v5.6.0-beta10/vastde_darwin_amd64
 chmod +x vastde
 sudo mv vastde /usr/local/bin
 ```
@@ -41,7 +42,7 @@ sudo mv vastde /usr/local/bin
 ### Linux (x86_64)
 
 ```bash
-curl -fsSL -o vastde https://github.com/vast-data/dataengine-cli/releases/download/v5.5.0-sp2/vastde_linux_amd64
+curl -fsSL -o vastde https://github.com/vast-data/dataengine-cli/releases/download/v5.6.0-beta10/vastde_linux_amd64
 chmod +x vastde
 sudo mv vastde /usr/local/bin
 ```
@@ -49,14 +50,14 @@ sudo mv vastde /usr/local/bin
 ### Linux (ARM64)
 
 ```bash
-curl -fsSL -o vastde https://github.com/vast-data/dataengine-cli/releases/download/v5.5.0-sp2/vastde_linux_arm64
+curl -fsSL -o vastde https://github.com/vast-data/dataengine-cli/releases/download/v5.6.0-beta10/vastde_linux_arm64
 chmod +x vastde
 sudo mv vastde /usr/local/bin
 ```
 
 ### Windows (x86_64)
 
-Download [vastde_windows_amd64.exe](https://github.com/vast-data/dataengine-cli/releases/download/v5.5.0-sp2/vastde_windows_amd64.exe) and add it to your PATH.
+Download [vastde_windows_amd64.exe](https://github.com/vast-data/dataengine-cli/releases/download/v5.6.0-beta10/vastde_windows_amd64.exe) and add it to your PATH.
 
 ### Verify Installation
 
@@ -92,6 +93,8 @@ vastde functions --help
 
 ### Available Commands
 
+- **`agents`** - Manage VAST DataEngine agents
+- **`api-tokens`** - Manage VMS API tokens
 - **`buckets`** - Manage VAST DataEngine buckets
 - **`builders`** - View and select VAST DataEngine builder images
 - **`compute-clusters`** - Manage VAST DataEngine compute clusters
@@ -99,11 +102,16 @@ vastde functions --help
 - **`container-registries`** - Manage VAST DataEngine container registries
 - **`doc`** - Generate CLI documentation
 - **`functions`** - Manage VAST DataEngine functions
+- **`gateways`** - Manage VAST DataEngine gateways
 - **`install`** - Install DataEngine on a Kubernetes cluster
+- **`jwt-providers`** - Manage VAST DataEngine JWT providers
 - **`logs`** - View VAST DataEngine logs
+- **`mcp`** - MCP server management
 - **`metrics`** - View VAST DataEngine metrics
 - **`pipelines`** - Manage VAST DataEngine pipelines
+- **`services`** - Manage VAST DataEngine services
 - **`setup-dataengine`** - Setup VAST DataEngine provisioning
+- **`stacks`** - Manage VAST DataEngine stacks
 - **`status`** - Get the status of a DataEngine release
 - **`topics`** - Manage VAST DataEngine topics
 - **`traces`** - View VAST DataEngine traces
@@ -123,6 +131,14 @@ vastde --help
 vastde [command] --help
 vastde help [command]
 ```
+
+Help lists the command set of the connected cluster. Set `VAST_CLUSTER_VERSION` to pin it without asking VMS (the same way Docker's `DOCKER_API_VERSION` skips API negotiation):
+
+```bash
+VAST_CLUSTER_VERSION=5.4 vastde triggers create element --help
+```
+
+The CLI caches the cluster software version under `~/.vast/cache` for 1 hour so it does not query VMS on every invocation.
 
 ### Global Flags
 

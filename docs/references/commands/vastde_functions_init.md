@@ -18,6 +18,7 @@ The function name is used to create a project directory containing:
 - Dependencies manifest
 - Sample code demonstrating function patterns
 - README.md with comprehensive development guide
+- File .vastignore with file patterns to exclude from the build artifact (follows gitignore format, defaults to empty)
 
 The scaffolding provides a starting point for function development with best practices built in.
 Currently supported language templates:
@@ -27,11 +28,12 @@ After initialization, you can:
 1. Navigate to the function directory (created with the function name)
 2. Modify the handler code to implement your business logic
 3. Add dependencies to the requirements file
-4. Build the function image using 'functions build'
-5. Deploy the function to DataEngine using 'functions create'
+4. Optionally add file patterns to .vastignore to exclude files from the build artifact
+5. Build the function image using 'functions build'
+6. Deploy the function to DataEngine using 'functions create'
 
 The --target flag specifies where to create the project directory (defaults to current directory).
-The --handlers flag specifies the name of the main handler file (defaults to main.py).
+The --handler flag specifies the name of the main handler file (defaults to main.py).
 
 ## Examples
 
@@ -45,7 +47,7 @@ The --handlers flag specifies the name of the main handler file (defaults to mai
   # Initialize with custom handler file name
   vastde functions init python-pip data-processor \
     --target ./my-functions \
-    --handlers custom_handler.py
+    --handler custom_handler.py
 
   # Complete workflow: init, build, and deploy
   vastde functions init python-pip image-processor --target ./my-functions
@@ -65,7 +67,7 @@ The --handlers flag specifies the name of the main handler file (defaults to mai
 
 | Flag | Type | Description | Default |
 |------|------|-------------|----------|
-| `-H`, `--handlers` | string | Name of the handlers file (default is main.py) | `main.py` |
+| `-H`, `--handler` | string | Name of the handler file (default is main.py) | `main.py` |
 | `-t`, `--target` | string | The function target folder (default is current directory) |  |
 
 ### Global options

@@ -23,7 +23,7 @@ its GUID or name. The cluster details include:
 - Associated tags and metadata
 
 Use this command to verify cluster configuration, check connectivity settings, or inspect
-cluster properties before deploying functions to the cluster.
+cluster properties before deploying functions, services, agents, or pipelines to the cluster.
 
 ## Usage
 

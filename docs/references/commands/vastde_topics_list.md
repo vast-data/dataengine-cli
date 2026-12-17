@@ -39,6 +39,7 @@ vastde topics list [options]
 
 | Flag | Type | Description | Default |
 |------|------|-------------|----------|
+| `--cursor` | string | Pagination cursor for the next page of results |  |
 | `--database-name` | string | Database name (required) |  |
 | `-l`, `--limit` | int32 | Maximum number of items to display (0 = no limit) | `0` |
 | `-n`, `--name` | string | Filter by topic name |  |

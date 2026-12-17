@@ -19,7 +19,6 @@ Important considerations:
 - You should update or remove dependent triggers and pipelines before deleting
 - This operation only removes the function from DataEngine; the container image remains in the registry
 - All function revisions and execution history will be removed
-- The --force flag is available but currently does not skip confirmation (reserved for future enhancement)
 
 Use this command when:
 - Decommissioning functions that are no longer needed
@@ -29,10 +28,12 @@ Use this command when:
 The function's container image in the registry is not affected by deletion. You can recreate
 the function later by using 'functions create' with the same image.
 
+DESTRUCTIVE: this command deletes, unlinks, or revokes resources.
+
 ## Usage
 
 ```
-vastde functions delete <GUID>|<name> [options]
+vastde functions delete <GUID>|<name>
 ```
 
 ## Examples
@@ -44,20 +45,11 @@ vastde functions delete <GUID>|<name> [options]
   # Delete function by GUID
   vastde functions delete a1b2c3d4-e5f6-7890-abcd-ef1234567890
 
-  # Delete with force flag (reserved for future enhancement)
-  vastde functions delete deprecated-function --force
-
   # Dry-run deletion to preview the operation
   vastde functions delete test-function --dry-run
 ```
 
 ## Options
-
-### Command-specific options
-
-| Flag | Type | Description | Default |
-|------|------|-------------|----------|
-| `-f`, `--force` | bool | Skip confirmation prompt |  |
 
 ### Global options
 

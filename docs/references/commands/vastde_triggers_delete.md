@@ -11,10 +11,12 @@ Delete a VAST DataEngine trigger
 
 Delete a VAST DataEngine trigger
 
+DESTRUCTIVE: this command deletes, unlinks, or revokes resources.
+
 ## Usage
 
 ```
-vastde triggers delete <GUID>|<name> [options]
+vastde triggers delete <GUID>|<name>
 ```
 
 ## Examples
@@ -26,20 +28,11 @@ vastde triggers delete <GUID>|<name> [options]
   # Delete trigger by GUID
   vastde triggers delete a1b2c3d4-e5f6-7890-abcd-ef1234567890
 
-  # Delete with force flag (reserved for future enhancement)
-  vastde triggers delete deprecated-trigger --force
-
   # Dry-run deletion to preview the operation
   vastde triggers delete test-trigger --dry-run
 ```
 
 ## Options
-
-### Command-specific options
-
-| Flag | Type | Description | Default |
-|------|------|-------------|----------|
-| `-f`, `--force` | bool | Skip confirmation prompt |  |
 
 ### Global options
 

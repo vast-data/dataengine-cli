@@ -54,7 +54,7 @@ vastde config init [options]
     --password mypassword \
     --vms-url https://vms.example.com
 
-  # Initialize with builder image URL for function builds
+  # Initialize with builder image URL for function, service, and agent builds
   vastde config init \
     --tenant my-tenant \
     --vms-url https://vms.example.com \
@@ -82,6 +82,7 @@ vastde config init [options]
 | `--builder-image-url` | string | Set VAST DataEngine builder image URL |  |
 | `--force` | bool | Force overwrite of existing config file |  |
 | `--password` | string | Set vast password |  |
+| `--profile` | string | Profile to update (omit or empty uses the active profile) |  |
 | `--tenant` | string | Set vast tenant name |  |
 | `--username` | string | Set vast username |  |
 | `--vms-url` | string | Set vast VMS URL |  |

@@ -13,15 +13,15 @@ Delete a container registry from VAST DataEngine.
 
 This command unlinks a container registry identified by its GUID or name, removing it from
 DataEngine's available registries. After deletion, the registry can no longer be used for
-function deployments.
+function, service, or agent deployments.
 
 Important considerations:
 - This operation only unlinks the registry from DataEngine; it does not delete the actual
   container registry or its images
-- Any functions currently using images from this registry may fail to deploy or scale
-- You should migrate functions to use images from other registries before deleting
-- The --force flag is available but currently does not skip confirmation (reserved for
-  future enhancement)
+- Any functions, services, or agents currently using images from this registry
+  may fail to deploy or scale
+- You should migrate those functions, services, or agents to images from other
+  registries before deleting
 
 Use this command when:
 - Decommissioning registries that are no longer needed
@@ -31,19 +31,15 @@ Use this command when:
 The actual container registry and its images remain intact and accessible outside of
 DataEngine. You can re-link the same registry later if needed.
 
+DESTRUCTIVE: this command deletes, unlinks, or revokes resources.
+
 ## Usage
 
 ```
-vastde container-registries delete <GUID>|<name> [options]
+vastde container-registries delete <GUID>|<name>
 ```
 
 ## Options
-
-### Command-specific options
-
-| Flag | Type | Description | Default |
-|------|------|-------------|----------|
-| `-f`, `--force` | bool | Skip confirmation prompt |  |
 
 ### Global options
 

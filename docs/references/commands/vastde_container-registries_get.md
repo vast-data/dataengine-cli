@@ -23,7 +23,7 @@ its GUID or name. The registry details include:
 - Creation and modification timestamps
 
 Use this command to verify registry configuration, check authentication settings, or inspect
-registry properties before using it for function deployments.
+registry properties before using it for function, service, or agent deployments.
 
 ## Usage
 

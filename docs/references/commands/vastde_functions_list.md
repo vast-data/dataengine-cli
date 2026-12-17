@@ -14,7 +14,7 @@ List all functions available in your VAST DataEngine environment.
 This command displays all registered functions that can be invoked or used in triggers and pipelines.
 Each entry shows the function name, GUID, image source, status, and key configuration details.
 
-You can filter results by function name (--name) and control pagination (--limit).
+You can filter results by function name (--name), GUID (--guid), and control pagination (--limit).
 The output can be formatted as human-readable tables, JSON, or YAML for integration with
 automation tools or further processing.
 
@@ -43,6 +43,9 @@ vastde functions list [options]
   # List functions with a specific name
   vastde functions list --name image-processor
 
+  # List a function by GUID
+  vastde functions list --guid a1b2c3d4-e5f6-7890-abcd-ef1234567890
+
   # List functions with pagination (first 10 results)
   vastde functions list --limit 10
 
@@ -62,6 +65,8 @@ vastde functions list [options]
 
 | Flag | Type | Description | Default |
 |------|------|-------------|----------|
+| `--cursor` | string | Pagination cursor for the next page of results |  |
+| `--guid` | string | Filter by function GUID |  |
 | `-l`, `--limit` | int32 | Maximum number of items to display (0 = no limit) | `0` |
 | `-n`, `--name` | string | Filter by function name |  |
 

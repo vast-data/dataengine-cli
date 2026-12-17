@@ -1,9 +1,9 @@
 ---
-title: vastde functions localrun
+title: vastde functions run
 description: Run a built VAST DataEngine function as a local container
 ---
 
-# vastde functions localrun
+# vastde functions run
 
 Run a built VAST DataEngine function as a local container
 
@@ -29,6 +29,7 @@ Runtime configuration:
 The config.yaml file can define:
 - envs: Environment variables passed to the function
 - secrets: Secret data mounted as files in /secrets directory
+- configmaps: ConfigMap data mounted as files in /configmaps directory
 
 After starting the function, use 'functions invoke' to send test events:
   vastde functions invoke --generate-event --url http://localhost:8080/
@@ -38,14 +39,16 @@ In detached mode (--detach), the container runs in the background.
 
 Local testing workflow:
 1. Build function: vastde functions build my-function
-2. Run locally: vastde functions localrun my-function
+2. Run locally: vastde functions run my-function
 3. Test: vastde functions invoke --generate-event
 4. Iterate on code and rebuild as needed
+
+Note: 'localrun' is a deprecated alias for 'run'.
 
 ## Usage
 
 ```
-vastde functions localrun [name] [options]
+vastde functions run [name] [options]
 ```
 
 ## Options
@@ -57,8 +60,8 @@ vastde functions localrun [name] [options]
 | `-c`, `--config` | string | Path to config.yaml file |  |
 | `-d`, `--detach` | bool | Run the container in detached mode |  |
 | `-T`, `--image-tag` | string | Image tag to run | `latest` |
-| `-l`, `--loglevel` | string | Function log level (defaults to INFO) | `INFO` |
-| `-p`, `--port` | int | Local port to bind to the function container | `8080` |
+| `-l`, `--loglevel` | string | Log level (defaults to INFO) | `INFO` |
+| `-p`, `--port` | int | Local port to bind to the container | `8080` |
 
 ### Global options
 

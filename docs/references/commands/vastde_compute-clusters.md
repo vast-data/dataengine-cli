@@ -11,7 +11,7 @@ Manage VAST DataEngine compute clusters
 
 Manage Kubernetes compute clusters for running VAST DataEngine workloads.
 
-Compute clusters are Kubernetes environments where DataEngine functions and pipelines execute.
+Compute clusters are Kubernetes environments where DataEngine functions, services, agents, and pipelines execute.
 Each cluster provides the computational resources needed to run your serverless workloads. You can
 link external Kubernetes clusters to DataEngine or use VAST-managed clusters.
 

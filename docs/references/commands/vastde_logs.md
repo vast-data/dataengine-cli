@@ -25,8 +25,8 @@ contextual information about the execution environment.
 
 ## Subcommands
 
-- [get](vastde_logs_get.md) - Show logs for a VAST DataEngine pipeline
-- [tail](vastde_logs_tail.md) - Tail logs for a VAST DataEngine pipeline
+- [get](vastde_logs_get.md) - Show logs for a VAST DataEngine pipeline, service, agent, or deployment
+- [tail](vastde_logs_tail.md) - Tail logs for a VAST DataEngine pipeline, service, agent, or deployment
 
 ## Options
 

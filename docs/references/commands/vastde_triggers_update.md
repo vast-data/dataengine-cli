@@ -66,10 +66,11 @@ vastde triggers update <GUID>|<name> [options]
 | `--name-prefix` | string | Update name filter prefix |  |
 | `--name-suffix` | string | Update name filter suffix |  |
 | `--source-bucket` | string | Update source bucket (Element triggers). Use 'vastde buckets list' to see available buckets |  |
+| `--source-types` | stringSlice | Update source types for element triggers |  |
 | `--tag-prefix` | string | Update tag filter prefix |  |
 | `--tag-suffix` | string | Update tag filter suffix |  |
 | `--tags` | stringSlice | Update trigger tags |  |
-| `--topic` | string | Update target topic |  |
+| `--topic-name` | string | The name of the topic in the broker |  |
 
 ### Global options
 

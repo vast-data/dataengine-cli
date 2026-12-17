@@ -52,6 +52,14 @@ vastde triggers create [command] [options]
     --type Schedule \
     --cron-schedule "0 2 * * *"
 
+  # Create UserDefined trigger routed to a topic
+  vastde triggers create \
+    --name my-ud-trigger \
+    --type UserDefined \
+    --topic-name my-topic \
+    --broker-type Internal \
+    --broker-name my-broker
+
   # Create trigger with custom extensions
   vastde triggers create \
     --name advanced-trigger \
@@ -74,6 +82,7 @@ vastde triggers create [command] [options]
 
 - [element](vastde_triggers_create_element.md) - Create a new element trigger
 - [schedule](vastde_triggers_create_schedule.md) - Create a new schedule trigger
+- [user-defined](vastde_triggers_create_user-defined.md) - Create a new user-defined trigger
 
 ## Options
 
@@ -93,11 +102,12 @@ vastde triggers create [command] [options]
 | `--name-prefix` | string | Name filter prefix for element triggers |  |
 | `--name-suffix` | string | Name filter suffix for element triggers |  |
 | `--source-bucket` | string | The source bucket name (required for element triggers). Use 'vastde buckets list' to see available buckets |  |
+| `--source-types` | stringSlice | The source types for the trigger (comma-separated or repeated) |  |
 | `--tag-prefix` | string | Tag filter prefix for element triggers |  |
 | `--tag-suffix` | string | Tag filter suffix for element triggers |  |
 | `--tags` | stringSlice | Custom tags to apply. (optional) |  |
-| `--topic` | string | Target topic for trigger events |  |
-| `-t`, `--type` | string | The trigger type (Element,Schedule) |  |
+| `--topic-name` | string | The name of the topic in the broker |  |
+| `-t`, `--type` | string | The trigger type (Element,Schedule,UserDefined) |  |
 
 ### Global options
 

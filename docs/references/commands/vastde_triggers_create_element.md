@@ -81,7 +81,7 @@ vastde triggers create element [options]
 | `--tag-prefix` | string | Tag filter prefix for element triggers |  |
 | `--tag-suffix` | string | Tag filter suffix for element triggers |  |
 | `--tags` | stringSlice | Custom tags to apply. (optional, comma-separated or repeated) |  |
-| `-t`, `--topic-name` | string | The topic name for the trigger |  |
+| `-t`, `--topic-name` | string | The name of the topic in the broker |  |
 
 ### Global options
 

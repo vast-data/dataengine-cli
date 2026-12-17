@@ -12,12 +12,13 @@ View and select VAST DataEngine builder images
 View and select VAST DataEngine builder images from Docker Hub.
 
 This command group provides tools to list, view, and configure builder images
-used for building DataEngine functions. Builder images contain the necessary
-tools and dependencies for compiling and packaging your serverless functions.
+used for building DataEngine functions, services, and agents. Builder images
+contain the necessary tools and dependencies for compiling and packaging your
+serverless workloads.
 
 The builder image configuration is stored in your CLI configuration file and
 is used by the build process to determine which container image to use when
-building your DataEngine functions.
+building your DataEngine functions, services, and agents.
 
 ## Examples
 

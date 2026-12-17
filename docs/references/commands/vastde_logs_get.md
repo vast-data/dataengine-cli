@@ -1,43 +1,50 @@
 ---
 title: vastde logs get
-description: Show logs for a VAST DataEngine pipeline
+description: Show logs for a VAST DataEngine pipeline, service, agent, or deployment
 ---
 
 # vastde logs get
 
-Show logs for a VAST DataEngine pipeline
+Show logs for a VAST DataEngine pipeline, service, agent, or deployment
 
 ## Synopsis
 
-Retrieve historical logs for a specific pipeline and its functions.
+Retrieve historical logs for pipelines, services, agents, or deployments.
 
-This command queries the DataEngine telemetry system to fetch execution logs for a pipeline
-identified by its name or GUID. Logs provide detailed information about pipeline and function
-execution, including:
+This command queries the DataEngine telemetry system. A bare positional name or GUID is a
+pipeline (backward compatible). Use TYPE/NAME positional or flags for other resources:
 
-- Function invocations and outputs
-- Runtime errors and exceptions
-- Custom log messages from function code
-- System events and status messages
+- vastde logs get my-pipeline
+- vastde logs get service/my-service --stack my-stack
+- vastde logs get service-deployment/my-deploy --stack my-stack
+- vastde logs get agent-deployment/my-deploy --stack my-stack
+- vastde logs get function/image-processor
+- vastde logs get stack/my-stack
+- vastde logs get --stack my-stack --service my-service
+
+Do not combine a positional with --pipeline, --service, --agent, --service-deployment, --agent-deployment,
+or their --*-vrn variants. Each --X-vrn flag is mutually exclusive with --X.
+--stack/--stack-vrn may be combined with a non-stack positional; --function may be combined with a pipeline positional.
 
 Filtering options:
-- --function: Filter by specific function within the pipeline
+- --stack/--service/--agent/--pipeline/--service-deployment/--agent-deployment/--function: Resource filters (name or GUID)
+- --stack-vrn/--service-vrn/--agent-vrn/--service-deployment-vrn/--agent-deployment-vrn: Resource filters (VRN)
 - --since: Start time for log range (default: 5m ago)
 - --end: End time for log range
 - --severity: Filter by log level (TRACE, DEBUG, INFO, WARN, ERROR, CRITICAL)
+- --min-severity: Filter by minimum log level
+- --message: Filter by message content
 - --scope: Filter by scope (user, runtime)
 - --trace-id/--span-id: Filter by distributed trace identifiers
 - --limit: Maximum number of log entries (default: 100)
 - --order-by: Sort order (asc, desc)
 
 Time formats support relative durations (5m, 2h, 1d) or absolute timestamps.
-Logs are essential for debugging pipeline issues, monitoring execution, and understanding
-system behavior.
 
 ## Usage
 
 ```
-vastde logs get <pipeline name>|<pipeline GUID> [options]
+vastde logs get [pipeline|TYPE/NAME|TYPE/GUID] [options]
 ```
 
 ## Examples
@@ -46,11 +53,26 @@ vastde logs get <pipeline name>|<pipeline GUID> [options]
   # Get logs for a pipeline
   vastde logs get data-processing-pipeline
 
+  # Get logs for a service in a stack (kubectl-style)
+  vastde logs get service/my-service --stack my-stack
+
+  # Get logs for a service deployment
+  vastde logs get service-deployment/my-deploy --stack my-stack
+
+  # Get logs for an agent in a stack
+  vastde logs get agent/my-agent --stack my-stack
+
+  # Same query using flags
+  vastde logs get --stack my-stack --service my-service
+
+  # Filter by stack VRN
+  vastde logs get --stack-vrn vast:dataengine:stacks:my-stack --service my-service
+
   # Get logs filtered by severity level
   vastde logs get my-pipeline --severity ERROR
 
   # Get logs for a specific function in the pipeline
-  vastde logs get my-pipeline --function image-processor
+  vastde logs get --pipeline my-pipeline --function image-processor
 
   # Get logs within a time range
   vastde logs get my-pipeline \
@@ -79,14 +101,27 @@ vastde logs get <pipeline name>|<pipeline GUID> [options]
 
 | Flag | Type | Description | Default |
 |------|------|-------------|----------|
+| `--agent` | string | Filter logs by agent name or GUID |  |
+| `--agent-deployment` | string | Filter logs by agent deployment name or GUID |  |
+| `--agent-deployment-vrn` | string | Filter logs by agent deployment VRN |  |
+| `--agent-vrn` | string | Filter logs by agent VRN |  |
 | `-e`, `--end` | string | Filter logs until this end time (e.g. '5m', '2025-04-21T12:00:00Z') |  |
 | `-f`, `--function` | string | Filter logs by function name or GUID |  |
 | `-l`, `--limit` | int32 | Maximum number of log records to return | `100` |
+| `--message` | string | Filter logs by message content |  |
+| `--min-severity` | string | Filter logs by minimum severity (DEBUG, INFO, WARN, ERROR, CRITICAL) |  |
 | `--order-by` | string | Sort order for logs (asc, desc) |  |
+| `--pipeline` | string | Filter logs by pipeline name or GUID |  |
 | `--scope` | string | Filter logs by scope (user, runtime) |  |
-| `--severity` | string | Filter logs by severity (TRACE, DEBUG, INFO, WARN, ERROR, CRITICAL) |  |
+| `--service` | string | Filter logs by service name or GUID |  |
+| `--service-deployment` | string | Filter logs by service deployment name or GUID |  |
+| `--service-deployment-vrn` | string | Filter logs by service deployment VRN |  |
+| `--service-vrn` | string | Filter logs by service VRN |  |
+| `--severity` | string | Filter logs by severity (TRACE, DEBUG, INFO, WARN, ERROR, CRITICAL; comma-separated for multiple) |  |
 | `-s`, `--since` | string | Filter logs since this time ago (e.g. '10m', '2h', '2025-04-21T10:00:00Z'). Default is 5m. | `5m` |
 | `--span-id` | string | Filter logs by span ID |  |
+| `--stack` | string | Filter logs by stack name or GUID |  |
+| `--stack-vrn` | string | Filter logs by stack VRN |  |
 | `--trace-id` | string | Filter logs by trace ID |  |
 
 ### Global options

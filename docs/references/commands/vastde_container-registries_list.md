@@ -12,16 +12,17 @@ List available container registries
 List all container registries linked to your VAST DataEngine environment.
 
 This command displays all registered container registries that can be used for storing and
-accessing function images. Each entry shows the registry name, URL, authentication type,
-and cluster assignments.
+accessing function, service, and agent images. Each entry shows the registry name, URL,
+authentication type, and cluster assignments.
 
 You can control the number of results with pagination parameters (--limit).
 The output can be formatted as human-readable tables, JSON, or YAML for integration with
 automation tools.
 
 Container registries must be properly configured with authentication credentials and linked
-to compute clusters before functions can pull images from them. Use this command to verify
-registry availability and identify which registries are ready for use.
+to compute clusters before functions, services, and agents can pull images from
+them. Use this command to verify registry availability and identify which
+registries are ready for use.
 
 ## Usage
 
@@ -35,6 +36,7 @@ vastde container-registries list [options]
 
 | Flag | Type | Description | Default |
 |------|------|-------------|----------|
+| `--cursor` | string | Pagination cursor for the next page of results |  |
 | `-l`, `--limit` | int32 | Maximum number of items to display (0 = no limit) | `0` |
 
 ### Global options

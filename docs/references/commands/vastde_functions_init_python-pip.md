@@ -24,7 +24,7 @@ vastde functions init python-pip [name]
 | Flag | Type | Description | Default |
 |------|------|-------------|----------|
 | `--dry-run` | bool | Simulate the operation without making actual changes to the system |  |
-| `-H`, `--handlers` | string | Name of the handlers file (default is main.py) | `main.py` |
+| `-H`, `--handler` | string | Name of the handler file (default is main.py) | `main.py` |
 | `-o`, `--output` | string | Output format: `json`, `yaml`, `human` | `human` |
 | `--silent` | bool | Suppress UI outputs, such as spinner and success messages |  |
 | `-t`, `--target` | string | The function target folder (default is current directory) |  |

@@ -23,6 +23,9 @@ vastde pipelines list [options]
   # List all pipelines
   vastde pipelines list
 
+  # List a pipeline by GUID
+  vastde pipelines list --guid a1b2c3d4-e5f6-7890-abcd-ef1234567890
+
   # List pipelines with pagination (first 10 results)
   vastde pipelines list --limit 10
 
@@ -42,6 +45,8 @@ vastde pipelines list [options]
 
 | Flag | Type | Description | Default |
 |------|------|-------------|----------|
+| `--cursor` | string | Pagination cursor for the next page of results |  |
+| `--guid` | string | Filter by pipeline GUID |  |
 | `-l`, `--limit` | int32 | Maximum number of items to display (0 = no limit) | `0` |
 
 ### Global options

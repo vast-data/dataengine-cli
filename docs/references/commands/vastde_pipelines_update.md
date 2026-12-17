@@ -59,6 +59,9 @@ vastde pipelines update <GUID>|<name> [options]
   #     - key: DB_PASSWORD
   #       value: super-secret-password
 
+  # Update and immediately deploy the pipeline
+  vastde pipelines update data-pipeline --config updated-config.yaml --deploy
+
   # Dry-run to preview changes
   vastde pipelines update data-pipeline \
     --config updated-config.yaml \
@@ -77,6 +80,7 @@ vastde pipelines update <GUID>|<name> [options]
 | Flag | Type | Description | Default |
 |------|------|-------------|----------|
 | `--config` | string | Pipeline config as JSON string or @path/to/file.yaml|json |  |
+| `--deploy` | bool | Deploy the pipeline after update |  |
 | `--secret-file` | stringSlice | Path to YAML/JSON file containing secrets to create and attach to pipeline (can be specified multiple times) |  |
 
 ### Global options

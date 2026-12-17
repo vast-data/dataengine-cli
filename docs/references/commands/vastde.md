@@ -20,6 +20,8 @@ for safe operation testing, verbose logging for debugging, and integrated teleme
 
 ## Subcommands
 
+- [agents](vastde_agents.md) - Manage VAST DataEngine agents
+- [api-tokens](vastde_api-tokens.md) - Manage VMS API tokens
 - [buckets](vastde_buckets.md) - Manage VAST DataEngine buckets
 - [builders](vastde_builders.md) - View and select VAST DataEngine builder images
 - [completion](vastde_completion.md) - Generate the autocompletion script for the specified shell
@@ -28,11 +30,16 @@ for safe operation testing, verbose logging for debugging, and integrated teleme
 - [container-registries](vastde_container-registries.md) - Manage VAST DataEngine container registries
 - [doc](vastde_doc.md) - Generate CLI documentation
 - [functions](vastde_functions.md) - Manage VAST DataEngine functions
+- [gateways](vastde_gateways.md) - Manage VAST DataEngine gateways
 - [install](vastde_install.md) - Install DataEngine on a Kubernetes cluster
+- [jwt-providers](vastde_jwt-providers.md) - Manage VAST DataEngine JWT providers
 - [logs](vastde_logs.md) - View VAST DataEngine logs
+- [mcp](vastde_mcp.md) - MCP server management
 - [metrics](vastde_metrics.md) - View VAST DataEngine metrics
 - [pipelines](vastde_pipelines.md) - Manage VAST DataEngine pipelines
+- [services](vastde_services.md) - Manage VAST DataEngine services
 - [setup-dataengine](vastde_setup-dataengine.md) - Setup VAST DataEngine provisioning
+- [stacks](vastde_stacks.md) - Manage VAST DataEngine stacks
 - [status](vastde_status.md) - Get the status of a DataEngine release
 - [topics](vastde_topics.md) - Manage VAST DataEngine topics
 - [traces](vastde_traces.md) - View VAST DataEngine traces

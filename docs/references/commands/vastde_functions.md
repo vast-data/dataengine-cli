@@ -24,7 +24,7 @@ The function lifecycle includes:
 
 Functions support versioning through revisions, allowing you to maintain multiple versions and
 roll back if needed. Each function can have environment variables, resource limits, and scaling
-configurations. Functions can be tested locally before deployment using the localrun command.
+configurations. Functions can be tested locally before deployment using the run command.
 
 ## Subcommands
 
@@ -35,7 +35,7 @@ configurations. Functions can be tested locally before deployment using the loca
 - [init](vastde_functions_init.md) - Generate a VAST DataEngine function scaffold
 - [invoke](vastde_functions_invoke.md) - Send a cloudEvent to a local VAST DataEngine function
 - [list](vastde_functions_list.md) - List VAST DataEngine functions
-- [localrun](vastde_functions_localrun.md) - Run a built VAST DataEngine function as a local container
+- [run](vastde_functions_run.md) - Run a built VAST DataEngine function as a local container
 - [update](vastde_functions_update.md) - Update a VAST DataEngine function
 
 ## Options

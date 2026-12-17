@@ -29,8 +29,14 @@ vastde triggers list [options]
   # List triggers filtered by name
   vastde triggers list --name image-processor-trigger
 
+  # List a trigger by GUID
+  vastde triggers list --guid a1b2c3d4-e5f6-7890-abcd-ef1234567890
+
   # List triggers filtered by type
   vastde triggers list --type Element
+
+  # List UserDefined triggers
+  vastde triggers list --type UserDefined
 
   # List triggers as JSON for automation
   vastde triggers list --output json
@@ -45,9 +51,11 @@ vastde triggers list [options]
 
 | Flag | Type | Description | Default |
 |------|------|-------------|----------|
+| `--cursor` | string | Pagination cursor for the next page of results |  |
+| `--guid` | string | Filter by trigger GUID |  |
 | `-l`, `--limit` | int32 | Maximum number of items to display (0 = no limit) | `0` |
 | `-n`, `--name` | string | Filter by trigger name |  |
-| `-t`, `--type` | string | Filter by trigger type (Element|Schedule) |  |
+| `-t`, `--type` | string | Filter by trigger type (Element|Schedule|UserDefined) |  |
 
 ### Global options
 

@@ -64,7 +64,7 @@ vastde triggers create schedule [options]
 | `-f`, `--from-file` | string | Path to trigger config file (yaml|json) |  |
 | `-n`, `--name` | string | A name for the resource |  |
 | `--tags` | stringSlice | Custom tags to apply. (optional, comma-separated or repeated) |  |
-| `-t`, `--topic-name` | string | The topic name for the trigger |  |
+| `-t`, `--topic-name` | string | The name of the topic in the broker |  |
 
 ### Global options
 
