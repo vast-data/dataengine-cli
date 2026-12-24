@@ -9,7 +9,12 @@ Set the active configuration profile
 
 ## Synopsis
 
-Set the active configuration profile
+Set the persisted active profile in ~/.vast/config.toml.
+
+This updates active_profile for later CLI invocations. For a single process without
+rewriting the file, set VAST_PROFILE instead. Field env vars (VAST_TENANT, etc.) still
+override values within the selected profile; precedence is field env vars, then
+VAST_PROFILE, then active_profile in the file.
 
 ## Usage
 

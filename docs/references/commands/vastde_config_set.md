@@ -28,8 +28,10 @@ affecting other configuration.
 The configuration file must already exist (use 'config init' to create it first). After
 updating values, you can verify the changes using 'config view'.
 
-Note: Configuration values can be overridden temporarily using environment variables
-(VAST_TENANT, VAST_USERNAME, etc.) without modifying the configuration file.
+Note: Field environment variables (VAST_TENANT, VAST_USERNAME, etc.) override profile
+values for this process without modifying the configuration file. VAST_PROFILE selects
+which profile is active for this process only (does not rewrite active_profile in the
+file); precedence is field env vars, then VAST_PROFILE, then active_profile in the file.
 
 ## Usage
 

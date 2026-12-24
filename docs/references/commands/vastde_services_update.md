@@ -16,6 +16,7 @@ Service-level properties are updated in place via a PATCH request. You can updat
 - Description (--description)
 - Tags (--tags)
 - Capabilities (--capability: MCP, REST)
+- Default revision number (--default-revision-number)
 
 Note: Service name cannot be changed after creation. To deploy a new image, use
 'vastde services revisions create'.
@@ -44,6 +45,10 @@ vastde services update <GUID>|<name> [options]
   vastde services update my-service \
     --capability MCP --capability REST
 
+  # Change the default revision a service serves
+  vastde services update my-service \
+    --default-revision-number 3
+
   # Update from YAML configuration file
   vastde services update my-service --from-file updated-config.yaml
 
@@ -63,6 +68,7 @@ vastde services update <GUID>|<name> [options]
 | Flag | Type | Description | Default |
 |------|------|-------------|----------|
 | `--capability` | stringArray | Service capability (repeat for multiple, e.g. --capability MCP --capability REST) |  |
+| `--default-revision-number` | int32 | Default revision number | `0` |
 | `--description` | string | A description of the resource. (optional) |  |
 | `-f`, `--from-file` | string | Path to service config file (yaml|json) |  |
 | `--tags` | stringSlice | Custom tags to apply. (optional) |  |

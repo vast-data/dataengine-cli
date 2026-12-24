@@ -15,6 +15,9 @@ This command fetches the latest available builder image tags from the
 vastdataorg/vast-builder repository on Docker Hub, including metadata
 such as image size and last updated date.
 
+Only release tags are shown by default. Use --dev to also include dev,
+release-candidate, and legacy tags.
+
 ## Usage
 
 ```
@@ -24,16 +27,19 @@ vastde builders list [options]
 ## Examples
 
 ```bash
-  # List the latest 25 builder images
+  # List the latest 25 release builder images
   vastde builders list
 
-  # List the latest 50 builder images
+  # List the latest 50 release builder images
   vastde builders list --page-size 50
 
-  # List builder images in JSON format
-  vastde builders list --output-format json
+  # List all builder images, including dev, rc, and legacy tags
+  vastde builders list --dev
 
-  # List builder images in YAML format
+  # List release builder images in JSON format
+  vastde builders list --output json
+
+  # List release builder images in YAML format
   vastde builders list -o yaml
 ```
 
@@ -43,7 +49,8 @@ vastde builders list [options]
 
 | Flag | Type | Description | Default |
 |------|------|-------------|----------|
-| `--page-size` | int | Number of tags to display | `25` |
+| `--dev` | bool | Include dev, rc, and legacy builder tags |  |
+| `--page-size` | int | Number of tags to display (counted after filtering if applied) | `25` |
 
 ### Global options
 

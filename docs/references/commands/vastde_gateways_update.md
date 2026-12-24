@@ -39,7 +39,7 @@ vastde gateways update <GUID>|<name> [options]
   vastde gateways update my-gateway --port 8443
 
   # Update gateway IP addresses
-  vastde gateways update my-gateway --ip-addresses "10.0.0.1,10.0.0.2"
+  vastde gateways update my-gateway --ip-addresses 10.0.0.1
 
   # Update gateway description
   vastde gateways update my-gateway \

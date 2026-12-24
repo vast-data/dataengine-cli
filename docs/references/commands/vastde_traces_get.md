@@ -14,7 +14,7 @@ Get VAST DataEngine trace details
 ## Usage
 
 ```
-vastde traces get <trace-id>
+vastde traces get <trace-id> [options]
 ```
 
 ## Examples
@@ -28,9 +28,23 @@ vastde traces get <trace-id>
 
   # Get trace details as YAML
   vastde traces get abc123-def456-789xyz --output yaml
+
+  # Narrow the trace to spans of a given service and span type (JSON or YAML output)
+  vastde traces get abc123-def456-789xyz --services my-service --span-type api -o json
+
+  # Narrow the trace to spans of a given agent and span type (JSON or YAML output)
+  vastde traces get abc123-def456-789xyz --agents my-agent --span-type api,function -o json
 ```
 
 ## Options
+
+### Command-specific options
+
+| Flag | Type | Description | Default |
+|------|------|-------------|----------|
+| `--agents` | stringSlice | Only include spans from these agent names (comma-separated or repeated; requires -o json or yaml) |  |
+| `--services` | stringSlice | Only include spans from these service names (comma-separated or repeated; requires -o json or yaml) |  |
+| `--span-type` | stringSlice | Only include spans of these types, e.g. api, function (comma-separated or repeated; requires -o json or yaml) |  |
 
 ### Global options
 

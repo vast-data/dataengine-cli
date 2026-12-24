@@ -21,10 +21,10 @@ The output can be formatted as human-readable text, JSON, or YAML (using the glo
 --output flag). Sensitive values like passwords are displayed, so use caution when
 sharing output.
 
-The displayed values represent what is stored in the configuration file. Note that
-environment variables can override these values at runtime. To see the effective
-values being used (including environment variable overrides), check the command
-behavior or set the verbose flag.
+Omit --profile to view the effective active profile for this process: field env vars
+(VAST_TENANT, etc.) override values, VAST_PROFILE selects the profile without rewriting
+the file, then active_profile in ~/.vast/config.toml. With --profile, that named profile
+is shown instead.
 
 Use this command to:
 - Verify configuration after initialization or updates
